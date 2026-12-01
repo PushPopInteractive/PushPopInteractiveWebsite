@@ -103,11 +103,14 @@
     "version": "0.1"
   },
   "neonomaly": {
+    "build": "1796109384",
     "bundle": "com.pushpopinteractive.neonomaly",
     "display": "Neonomaly",
-    "ipa": "neonomaly.ipa",
+    "ipa": "Neonomaly-1796109384.ipa",
+    "ipa_sha256": "0f6f07dfd8169bb6d760c13d3b4b19cebefe013947d02cac06cb8af55276b19a",
+    "manifest_url": "https://github.com/PushPopInteractive/PushPopInteractiveWebsite/releases/download/install-neonomaly/manifest.plist",
     "tag": "install-neonomaly",
-    "version": "0.1"
+    "version": "1.0"
   },
   "neonomaly-pulse": {
     "bundle": "com.pushpopinteractive.neonomalypulse",

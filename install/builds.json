@@ -7,6 +7,14 @@
     "tag": "install-aethercharge",
     "version": "1.0"
   },
+  "amalgram": {
+    "build": "35",
+    "bundle": "app.amalgram.reader",
+    "display": "Amalgram",
+    "ipa": "Amalgram-35.ipa",
+    "tag": "install-amalgram",
+    "version": "1.0"
+  },
   "bouncybot": {
     "build": "1788045429",
     "bundle": "com.pushpopinteractive.bouncybot",

@@ -1,0 +1,13 @@
+:root { color-scheme: dark; font: 112.5%/1.65 "Avenir Next", system-ui, sans-serif; background: #171613; color: #f2ede4 }
+* { box-sizing: border-box }
+body { margin: 0 }
+main, footer { width: min(100% - 2.5rem, 40rem); margin-inline: auto }
+main { padding-block: clamp(2.5rem, 8vw, 6rem) 2rem }
+img { display: block; width: min(66%, 18rem); height: auto; margin-bottom: 2rem }
+h1, h2 { line-height: 1.15; text-wrap: balance }
+h1 { font-size: clamp(2.3rem, 7vw, 3.7rem); letter-spacing: -.04em; margin: 0 0 1rem }
+h2 { font-size: 1.3rem; margin: 2rem 0 .4rem }
+p { margin: .5rem 0 1rem }
+a { color: #ffb07b; text-underline-offset: .2em; overflow-wrap: anywhere }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+footer { border-top: 1px solid #524a42; padding: 1.3rem 0 2.5rem; font-size: .95rem }

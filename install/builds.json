@@ -155,6 +155,14 @@
     "tag": "install-rats",
     "version": "1.0"
   },
+  "rawk": {
+    "build": "4",
+    "bundle": "com.pushpopinteractive.rawk",
+    "display": "RAWK",
+    "ipa": "RAWK-4.ipa",
+    "tag": "install-rawk",
+    "version": "1.0"
+  },
   "redspeak": {
     "build": "9",
     "bundle": "com.redspeak.app",

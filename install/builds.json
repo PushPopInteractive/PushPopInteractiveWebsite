@@ -156,10 +156,10 @@
     "version": "1.0"
   },
   "rawk": {
-    "build": "12",
+    "build": "13",
     "bundle": "com.pushpopinteractive.rawk",
     "display": "RAWK",
-    "ipa": "RAWK-12.ipa",
+    "ipa": "RAWK-13.ipa",
     "tag": "install-rawk",
     "version": "1.0"
   },

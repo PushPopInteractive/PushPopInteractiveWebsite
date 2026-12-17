@@ -8,10 +8,10 @@
     "version": "1.0"
   },
   "amalgram": {
-    "build": "37",
+    "build": "38",
     "bundle": "app.amalgram.reader",
     "display": "Amalgram",
-    "ipa": "Amalgram-37.ipa",
+    "ipa": "Amalgram-38.ipa",
     "tag": "install-amalgram",
     "version": "1.0"
   },

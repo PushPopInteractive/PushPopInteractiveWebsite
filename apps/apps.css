@@ -29,7 +29,6 @@ nav [aria-current] { position: relative; }
 nav [aria-current]::after { content: ""; position: absolute; bottom: 3px; left: 0; right: 0; height: 3px; border-radius: 5px; background: var(--accent); }
 .intro { text-align: center; padding: clamp(30px, 3.2vw, 48px) 0; }
 h1 { font: 800 clamp(44px, 5.3vw, 72px)/1.1 var(--display); letter-spacing: -.04em; text-wrap: balance; }
-h1 span { white-space: nowrap; }
 #apps { display: grid; gap: 28px; scroll-margin-top: 28px; }
 article {
   background: radial-gradient(ellipse at 85% 10%, #34263c77, transparent 70%), #191823;
@@ -99,7 +98,7 @@ dialog button:hover { background: #ffffff24; }
 }
 @media (max-width: 745px) {
   .intro { padding-block: 34px; }
-  h1 { font-size: clamp(40px, 8.7vw, 54px); }
+  h1 { font-size: clamp(min(10vw, 40px), 8.7vw, 54px); }
   .studio span { display: none; }
   nav { min-height: 66px; font-size: 15px; }
   .studio img { width: 43px; height: 43px; }

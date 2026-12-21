@@ -517,7 +517,7 @@ def build_index():
     <img class="hero-logo" src="/assets/pushpop_logo.png" alt="PushPop Interactive" width="360">
     <h1>Juicy little games,<br><span class="grad">made with far too much care.</span></h1>
     <p class="sub">PushPop Interactive is an indie game studio making bright, tactile,
-    delightfully juicy games for iOS, Mac, and PC. We also make iPhone apps for storytellers and musicians.</p>
+    delightfully juicy games for iOS, Mac, and PC. We bring the same playful touch to our iPhone apps.</p>
     <div class="hero-cta">
       <a class="btn" href="#games">Browse games &amp; apps</a>
       <a class="btn ghost" href="mailto:{EMAIL}">Say hello</a>
@@ -564,7 +564,7 @@ def build_index():
 {footer()}"""
     return head(
         "PushPop Interactive — Indie games and apps for iOS, Mac & PC",
-        "Explore PushPop Interactive games and apps. Play Orbcrash, Neonomaly and Ornithopter, and preview Fireside and RAWK for iPhone.",
+        "Explore games and apps from PushPop Interactive. Play demos, browse screenshots and see what’s coming next.",
         f"{SITE}/", f"{SITE}/assets/pushpop_logo.png",
     ) + body
 

@@ -239,7 +239,7 @@ APPS = [
         slug="fireside", name="Fireside", status="soon", href="/fireside/",
         media="branded", background="hero.jpg", logo="/fireside/title.png",
         logo_style="width:65%; margin-right:28%",
-        one="Shape an illustrated story with an AI narrator, alone or with friends. Start your story at firesidestories-ai.com.",
+        one="Choose an AI narrator and shape an illustrated story, solo or with friends. Decide what your character says and does, then hear how the story unfolds. Play the full version now at firesidestories-ai.com.",
         website="firesidestories-ai.com",
         captions={
             "shot-1.jpg": "Fireside story worlds",
@@ -248,14 +248,14 @@ APPS = [
             "shot-4.jpg": "Fireside multiplayer adventures",
             "shot-5.jpg": "Fireside character relationships",
         },
-        tags=["Interactive Fiction", "18+", "iPhone"],
+        tags=["Interactive Fiction", "18+", "iPhone", "Web"],
     ),
     dict(
         slug="rawk", name="RAWK", status="soon", href="/rawk/",
         media="branded", background="hero.webp", logo="/assets/games/rawk/logo.webp",
         art="/apps/band.webp",
         logo_style="width:58%; align-self:flex-end; margin-bottom:5%",
-        one="Mute the lead guitar, loop the tricky bars and play the solo yourself. Invited musicians can share setlists and charts at rawkapp.com.",
+        one="Split a song into separate tracks, mute the lead guitar, loop a tricky riff, record your own solo, share setlists and chord charts with your band, and much, much more. Invited musicians can use the full version now at rawkapp.com.",
         website="rawkapp.com",
         captions={
             "shot-1.jpg": "RAWK rehearsal dashboard",
@@ -264,7 +264,7 @@ APPS = [
             "shot-4.jpg": "RAWK band setlist",
             "shot-5.jpg": "RAWK rehearsal calendar",
         },
-        tags=["Backing Tracks", "Setlists", "iPhone"],
+        tags=["Backing Tracks", "Setlists", "iPhone", "Web"],
     ),
 ]
 
@@ -412,10 +412,15 @@ def media(g, big=False):
 
 def badge(g):
     label, k = STATUS[g["status"]]
+    if g["status"] == "soon" and g.get("website") and "iPhone" in g["tags"]:
+        label = "iPhone · Coming Soon!"
     return f'<span class="badge {k}">{label}</span>'
 
 def chips(g):
-    return '<div class="chips">' + "".join(f"<span>{esc(t)}</span>" for t in g["tags"]) + "</div>"
+    tags = [f"<span>{esc(t)}</span>" for t in g["tags"]]
+    if g["tags"][-2:] == ["iPhone", "Web"]:
+        tags[-2:] = ['<div style="display:flex;gap:inherit">' + "".join(tags[-2:]) + "</div>"]
+    return '<div class="chips">' + "".join(tags) + "</div>"
 
 # ---------- index ----------
 
@@ -451,6 +456,7 @@ def build_apps():
                 previews.append(f'<a href="{src}" aria-label="Enlarge {alt}"><img src="{src}" alt="{alt}"></a>')
             gallery = f'<div class="previews" aria-label="{name} screenshots" role="group">{"".join(previews)}</div>'
         store = store_btn(app, "download")
+        category = " · ".join(esc(tag) for tag in app["tags"]).replace("iPhone · Web", '<span style="white-space:nowrap">iPhone · Web</span>')
         listings.append(f'''    <article id="{slug}">
       <div class="summary">
         <div class="art">
@@ -461,7 +467,7 @@ def build_apps():
           <div class="title">
             <img src="{SITE + asset_v(app["href"] + "icon.png")}" alt="" width="60" height="60">
             <div><h2><a href="{detail}">{name}</a></h2>
-            <p class="category">{" · ".join(esc(tag) for tag in app["tags"])}</p></div>
+            <p class="category">{category}</p></div>
           </div>
           <p class="description">{description(app)}</p>
           <div class="actions">
@@ -518,7 +524,7 @@ def build_index():
     <img class="hero-logo" src="/assets/pushpop_logo.png" alt="PushPop Interactive" width="360">
     <h1>Juicy little games,<br><span class="grad">made with far too much care.</span></h1>
     <p class="sub">PushPop Interactive is an indie game studio making bright, tactile,
-    delightfully juicy games for iOS, Mac, and PC. We bring the same playful touch to our iPhone apps.</p>
+    delightfully juicy games for iOS, Mac, and PC. We bring the same playful touch to our apps for iPhone and the web.</p>
     <div class="hero-cta">
       <a class="btn" href="#games">Browse games &amp; apps</a>
       <a class="btn ghost" href="mailto:{EMAIL}">Say hello</a>
@@ -680,7 +686,7 @@ def build_support():
     </details>
     <details>
       <summary>What’s coming to the App Store?</summary>
-      <p>Orbcrash, Neonomaly, and Ornithopter are out now on the App Store. Fireside and RAWK are coming soon to iPhone.</p>
+      <p>Orbcrash, Neonomaly, and Ornithopter are out now on the App Store. Fireside and RAWK are available on the web now and coming soon to iPhone. RAWK web access is by invitation.</p>
     </details>
     <details>
       <summary>I found a bug — what should I include?</summary>

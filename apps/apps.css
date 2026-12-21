@@ -111,6 +111,9 @@ dialog button:hover { background: #ffffff24; }
   h2 { font-size: 31px; }
   .previews { padding: 18px; gap: 9px; }
 }
+@media (min-width: 636px) and (max-width: 800px) {
+  .badge.soon { left: 9px; padding-inline: 9px; font-size: 12px; gap: 5px; }
+}
 @media (max-width: 635px) {
   main { max-width: 470px; }
   .summary { display: flex; }

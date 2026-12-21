@@ -239,7 +239,14 @@ APPS = [
         slug="fireside", name="Fireside", status="soon", href="/fireside/",
         media="branded", background="hero.jpg", logo="/fireside/title.png",
         logo_style="width:65%; margin-right:28%",
-        one="Step into an illustrated story and decide what to say or do. An AI narrator picks up the tale from there.",
+        one="Step into an illustrated world, alone or with friends. Decide what to say or do, and an AI narrator weaves your choices into the next scene.",
+        captions={
+            "shot-1.jpg": "Fireside story worlds",
+            "shot-2.jpg": "Fireside dialogue choices",
+            "shot-3.jpg": "Fireside visual novels and narration",
+            "shot-4.jpg": "Fireside multiplayer adventures",
+            "shot-5.jpg": "Fireside character relationships",
+        },
         tags=["Interactive Fiction", "18+", "iPhone"],
     ),
     dict(
@@ -247,7 +254,15 @@ APPS = [
         media="branded", background="hero.webp", logo="/assets/games/rawk/logo.webp",
         art="/apps/band.webp",
         logo_style="width:58%; align-self:flex-end; margin-bottom:5%",
-        one="Mute the lead guitar and play the solo yourself. Loop the tricky bars, then take your setlist and chord charts onstage.",
+        one="Mute the lead guitar, loop the tricky bars and play the solo yourself. Invited musicians can share setlists and charts at rawkapp.com.",
+        website="rawkapp.com",
+        captions={
+            "shot-1.jpg": "RAWK rehearsal dashboard",
+            "shot-2.jpg": "RAWK practice mixer",
+            "shot-3.jpg": "RAWK guitar fretboard",
+            "shot-4.jpg": "RAWK band setlist",
+            "shot-5.jpg": "RAWK rehearsal calendar",
+        },
         tags=["Backing Tracks", "Setlists", "iPhone"],
     ),
 ]
@@ -408,6 +423,15 @@ def has_demo(slug):
             or os.path.exists(f"{ROOT}/play/{slug}.html"))
 
 
+def description(item):
+    copy = esc(item["one"])
+    if item.get("website"):
+        domain = esc(item["website"])
+        link = f'<a href="https://{domain}/" style="position:relative;z-index:3;color:#ffc16e;text-decoration:underline;text-underline-offset:3px">{domain}</a>'
+        copy = copy.replace(domain, link, 1)
+    return copy
+
+
 def build_apps():
     """Produce the standalone app catalog from the same records as the studio homepage."""
     listings = []
@@ -418,28 +442,33 @@ def build_apps():
         images = discovered_shots(slug)
         gallery = ""
         if images:
-            urls = " ".join(SITE + asset_v(f"/assets/games/{slug}/{shot}") for shot in images)
-            gallery = f'''<button class="preview" data-images="{urls}" aria-label="View {name} screenshots">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="10" r="1.5"/><path d="m3 18 5-4 3 2 5-6 6 7"/></svg>
-            Screenshots</button>'''
+            captions = app.get("captions", {})
+            previews = []
+            for i, shot in enumerate(images, 1):
+                src = SITE + asset_v(f"/assets/games/{slug}/{shot}")
+                alt = esc(captions.get(shot, f"{app['name']} screenshot {i}"))
+                previews.append(f'<a href="{src}" aria-label="Enlarge {alt}"><img src="{src}" alt="{alt}"></a>')
+            gallery = f'<div class="previews" aria-label="{name} screenshots" role="group">{"".join(previews)}</div>'
         store = store_btn(app, "download")
         listings.append(f'''    <article id="{slug}">
-      <div class="art">
-        <img src="{SITE + asset_v(art)}" alt="">
-        {badge(app)}
-      </div>
-      <div class="copy">
-        <div class="title">
-          <img src="{SITE + asset_v(app["href"] + "icon.png")}" alt="" width="60" height="60">
-          <div><h2><a href="{detail}">{name}</a></h2>
-          <p class="category">{" · ".join(esc(tag) for tag in app["tags"])}</p></div>
+      <div class="summary">
+        <div class="art">
+          <img src="{SITE + asset_v(art)}" alt="">
+          {badge(app)}
         </div>
-        <p class="description">{esc(app["one"])}</p>
-        <div class="actions">
-          <a class="more" href="{detail}" aria-label="Learn more about {name}">Learn more <span aria-hidden="true">→</span></a>
-          {gallery}{store}
+        <div class="copy">
+          <div class="title">
+            <img src="{SITE + asset_v(app["href"] + "icon.png")}" alt="" width="60" height="60">
+            <div><h2><a href="{detail}">{name}</a></h2>
+            <p class="category">{" · ".join(esc(tag) for tag in app["tags"])}</p></div>
+          </div>
+          <p class="description">{description(app)}</p>
+          <div class="actions">
+            <a class="more" href="{detail}" aria-label="Learn more about {name}">Learn more <span aria-hidden="true">→</span></a>{store}
+          </div>
         </div>
       </div>
+      {gallery}
     </article>''')
     with open(f"{ROOT}/tools/apps_template.html") as template:
         return template.read().replace("<!-- APP LISTINGS -->", "\n".join(listings))
@@ -477,7 +506,7 @@ def build_index():
         <div class="media-wrap">{media(g)}{badge(g)}</div>
         <div class="card-body">
           <h3>{esc(g['name'])}</h3>
-          <p>{esc(g['one'])}</p>{shots_row}
+          <p>{description(g)}</p>{shots_row}
           {chips(g)}{store_btn(g)}{try_btn}
         </div>
       </div>"""

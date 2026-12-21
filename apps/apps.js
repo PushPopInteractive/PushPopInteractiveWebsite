@@ -6,17 +6,19 @@ let images = [], index = 0, touchX = null;
 
 function showImage(position) {
   index = (position + images.length) % images.length;
-  slide.src = images[index];
-  slide.alt = heading.textContent + ' screenshot ' + (index + 1);
+  slide.src = images[index].src;
+  slide.alt = images[index].alt;
   dialog.querySelector('#count').textContent = (index + 1) + ' / ' + images.length;
 }
 
 catalog.addEventListener('click', event => {
-  const button = event.target.closest('.preview');
-  if (!button) return;
-  images = button.dataset.images.split(' ');
-  heading.textContent = button.closest('article').querySelector('h2').textContent;
-  showImage(0);
+  const link = event.target.closest('.previews a');
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const article = link.closest('article');
+  images = [...article.querySelectorAll('.previews img')];
+  heading.textContent = article.querySelector('h2').textContent;
+  showImage(images.indexOf(link.querySelector('img')));
   dialog.showModal();
 });
 
@@ -40,7 +42,7 @@ async function updateListings() {
   if (!response.ok) return;
   const source = new DOMParser().parseFromString(await response.text(), 'text/html');
   const latest = source.querySelector('#apps');
-  if (latest?.querySelector('article') && !catalog.isEqualNode(latest)) {
+  if (latest?.dataset.layout === catalog.dataset.layout && latest.querySelector('article') && !catalog.isEqualNode(latest)) {
     catalog.replaceChildren(...latest.children);
   }
 }

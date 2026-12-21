@@ -257,9 +257,27 @@ GAMES = [
     ),
 ]
 
+# These apps have their own public pages and support information.
+APPS = [
+    dict(
+        slug="fireside", name="Fireside", status="soon", href="/fireside/",
+        media="branded", background="hero.jpg", logo="/fireside/title.png",
+        logo_style="width:65%; margin-right:28%",
+        one="Step into an illustrated story and decide what to say or do. An AI narrator picks up the tale from there.",
+        tags=["Interactive Fiction", "18+", "iPhone"],
+    ),
+    dict(
+        slug="rawk", name="RAWK", status="soon", href="/rawk/",
+        media="branded", background="hero.webp", logo="/assets/games/rawk/logo.webp",
+        logo_style="width:58%; align-self:flex-end; margin-bottom:5%",
+        one="Mute the lead guitar and play the solo yourself. Loop the tricky bars, then take your setlist and chord charts onstage.",
+        tags=["Backing Tracks", "Setlists", "iPhone"],
+    ),
+]
+
 STATUS = {
     "out": ("Out Now!", "out"),
-    "soon": ("Coming Soon", "soon"),
+    "soon": ("Coming Soon!", "soon"),
     "dev": ("In Development", "dev"),
 }
 
@@ -375,13 +393,17 @@ def footer():
 """
 
 def media(g, big=False):
-    """Card / hero media block. Modes: cover, blur, pad, icon."""
+    """Card / hero media block. Modes: cover, branded, blur, pad, icon."""
     slug, mode = g["slug"], g["media"]
     base = f"/assets/games/{slug}"
     hero_ext = "png" if os.path.exists(f"{ROOT}/assets/games/{slug}/hero.png") else "jpg"
     hero = f"{base}/hero.{hero_ext}"
     icon = f"{base}/icon.png"
     size = "big" if big else ""
+    if mode == "branded":
+        background = asset_v(f"{base}/{g['background']}")
+        return (f'<div class="media" style="background: url({background}) center / cover">'
+                f'<img class="contain" style="{g["logo_style"]}" src="{asset_v(g["logo"])}" alt="{esc(g["name"])} logo" loading="lazy"></div>')
     if mode == "cover":
         return f'<div class="media {size}"><img class="cover" src="{asset_v(hero)}" alt="{esc(g["name"])} key art" loading="lazy"></div>'
     if mode == "blur":
@@ -409,11 +431,11 @@ def has_demo(slug):
 
 def build_index():
     cards = ""
-    # playable games first (stable: curated order preserved within each group)
+    # Featured releases, upcoming apps, then games with playable demos first.
     PINNED = ["orbcrash", "neonomaly", "ornithopter"]          # featured, in this order
     pinned = [g for s in PINNED for g in GAMES if g["slug"] == s]
     rest = [g for g in GAMES if g["slug"] not in PINNED]
-    ordered = pinned + [g for g in rest if has_demo(g["slug"])] + [g for g in rest if not has_demo(g["slug"])]
+    ordered = pinned + APPS + [g for g in rest if has_demo(g["slug"])] + [g for g in rest if not has_demo(g["slug"])]
     for g in ordered:
         try_btn = ""
         if os.path.exists(f"{ROOT}/play/{g['slug']}/index.html"):
@@ -432,9 +454,10 @@ def build_index():
             imgs = "".join(f'<img src="{asset_v(f'/assets/games/' + g["slug"] + '/' + s)}" alt="" loading="lazy">' for s in shots)
             shots_row = f"""
           <div class="{cls}">{imgs}</div>"""
+        href = g.get("href", f"/games/{g['slug']}.html")
         cards += f"""
       <div class="card">
-        <a class="card-hit" href="/games/{g['slug']}.html" aria-label="{esc(g['name'])}"></a>
+        <a class="card-hit" href="{href}" aria-label="{esc(g['name'])}"></a>
         <div class="media-wrap">{media(g)}{badge(g)}</div>
         <div class="card-body">
           <h3>{esc(g['name'])}</h3>
@@ -449,9 +472,9 @@ def build_index():
     <img class="hero-logo" src="/assets/pushpop_logo.png" alt="PushPop Interactive" width="360">
     <h1>Juicy little games,<br><span class="grad">made with far too much care.</span></h1>
     <p class="sub">PushPop Interactive is an indie game studio making bright, tactile,
-    delightfully juicy games for iOS, Mac, and PC. No ads. No accounts. No nonsense — just games.</p>
+    delightfully juicy games for iOS, Mac, and PC. We also make iPhone apps for storytellers and musicians.</p>
     <div class="hero-cta">
-      <a class="btn" href="#games">Browse the games</a>
+      <a class="btn" href="#games">Browse games &amp; apps</a>
       <a class="btn ghost" href="mailto:{EMAIL}">Say hello</a>
     </div>
   </div>
@@ -460,8 +483,8 @@ def build_index():
 <section id="games">
   <div class="wrap wide">
     <p class="eyebrow">The catalog</p>
-    <h2 class="section-title">A slew of games and then some</h2>
-    <p class="section-sub">Some are nearly ready, some are still in the oven — all of them are being made with far too much care.</p>
+    <h2 class="section-title">Games &amp; apps</h2>
+    <p class="section-sub">Find a game to play today or take a peek at what’s coming next.</p>
     <div class="grid">{cards}
     </div>
   </div>
@@ -478,7 +501,7 @@ def build_index():
       reasonable.</p>
       <p>The house style: games that feel <strong>tactile</strong> and <strong>generous</strong>.
       Screens you want to touch, systems that reward one more run, and zero of the stuff that
-      makes mobile games feel gross. Our games ship with <strong>no ads, no accounts, and no
+      makes mobile games feel gross. Our offline games ship with <strong>no ads, no accounts, and no
       tracking</strong> — your progress lives on your device and nowhere else.</p>
       <p>Built with ❤️ (and Godot) for iOS, Mac, and PC.</p>
     </div>
@@ -490,13 +513,13 @@ def build_index():
     <p class="eyebrow">Get in touch</p>
     <h2 class="section-title">We read every message</h2>
     <p class="section-sub">Questions, bug reports, fan mail, cat photos — all welcome.</p>
-    <a class="btn" href="mailto:{EMAIL}">📬 {EMAIL}</a>
+    <a class="btn" href="mailto:{EMAIL}">📬 {EMAIL.replace('@', '<wbr>@')}</a>
   </div>
 </section>
 {footer()}"""
     return head(
-        "PushPop Interactive — Juicy indie games for iOS, Mac & PC",
-        "PushPop Interactive is an indie game studio making bright, tactile, delightfully juicy games for iOS, Mac, and PC — including Orbcrash, Squishfall, SourceWar, and more.",
+        "PushPop Interactive — Indie games and apps for iOS, Mac & PC",
+        "Explore PushPop Interactive games and apps. Play Orbcrash, Neonomaly and Ornithopter, and preview Fireside and RAWK for iPhone.",
         f"{SITE}/", f"{SITE}/assets/pushpop_logo.png",
     ) + body
 
@@ -575,6 +598,9 @@ def build_support():
     game_links = "".join(
         f'\n      <a class="mini" href="/games/{g["slug"]}.html"><img src="{asset_v("/assets/games/" + g["slug"] + "/icon.png")}" alt="" loading="lazy"><span>{esc(g["name"])}</span></a>'
         for g in GAMES if os.path.exists(f"{ROOT}/assets/games/{g['slug']}/icon.png"))
+    app_links = "".join(
+        f'\n      <a class="mini" href="{app["href"]}"><img src="{asset_v(app["href"] + "icon.png")}" alt="" loading="lazy"><span>{esc(app["name"])}</span></a>'
+        for app in APPS)
     body = f"""{nav('support')}
 <div class="wrap page">
   <p class="eyebrow">PushPop Interactive</p>
@@ -583,13 +609,14 @@ def build_support():
 
   <div class="content-card">
     <h2>Get in touch</h2>
-    <p>Need help with any PushPop game, found a bug, or have feedback or ideas?
-    Email us and we'll get back to you as soon as we can. Mentioning which game
-    you're writing about helps us help you faster.</p>
+    <p>Have a question or found a bug? Tell us which game or app you’re using and what happened. We’ll get back to you as soon as we can.</p>
     <a class="big-email" href="mailto:{EMAIL}">📬 {EMAIL}</a>
   </div>
 
   <div class="content-card">
+    <h2>Our apps</h2>
+    <div class="minis">{app_links}
+    </div>
     <h2>Our games</h2>
     <div class="minis">{game_links}
     </div>
@@ -606,8 +633,8 @@ def build_support():
       <p>No. PushPop games play fully offline — no accounts, no ads, no connection required.</p>
     </details>
     <details>
-      <summary>When is [game] coming out?</summary>
-      <p>Orbcrash, Neonomaly, and Ornithopter are out now on the App Store. The rest of the catalog is in active development — email us if you'd like a heads-up when a specific game launches.</p>
+      <summary>What’s coming to the App Store?</summary>
+      <p>Orbcrash, Neonomaly, and Ornithopter are out now on the App Store. Fireside and RAWK are coming soon to iPhone.</p>
     </details>
     <details>
       <summary>I found a bug — what should I include?</summary>
@@ -622,7 +649,7 @@ def build_support():
 {footer()}"""
     return head(
         "Support — PushPop Interactive",
-        "Get help with any PushPop Interactive game. Contact the studio, report bugs, and read frequently asked questions.",
+        "Get help with any PushPop Interactive game or app. Contact the studio, report bugs, and read frequently asked questions.",
         f"{SITE}/support.html", f"{SITE}/assets/pushpop_logo.png",
     ) + body
 
@@ -633,10 +660,11 @@ def build_privacy():
 <div class="wrap page">
   <p class="eyebrow">PushPop Interactive</p>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated July 2026 · Applies to PushPop Interactive offline games, including Orbcrash. Fireside is covered by its separate notice.</p>
+  <p class="updated">Last updated July 2026 · Applies to PushPop Interactive offline games, including Orbcrash. Fireside and RAWK have separate privacy notices.</p>
 
   <div class="content-card">
     <p><strong>Using Fireside?</strong> Read the <a href="/fireside/privacy.html">Fireside Privacy Notice</a> for account storage, AI processing and sharing choices.</p>
+    <p><strong>Using RAWK?</strong> Read the <a href="/rawk/privacy.html">RAWK Privacy Policy</a> for details about accounts, backups and recordings.</p>
     <h2>The short version for our offline games</h2>
     <p><strong>These offline games do not collect, store, transmit, or share any personal data.</strong> None at all.</p>
 
@@ -662,7 +690,7 @@ def build_privacy():
 {footer()}"""
     return head(
         "Privacy Policy — PushPop Interactive",
-        "Privacy for PushPop Interactive offline games. Fireside has a separate privacy notice.",
+        "Privacy for PushPop Interactive offline games. Fireside and RAWK have separate privacy notices.",
         f"{SITE}/privacy.html", f"{SITE}/assets/pushpop_logo.png",
     ) + body
 

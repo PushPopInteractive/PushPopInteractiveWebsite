@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PushPop Apps — PushPop Interactive</title>
+<meta name="description" content="Explore iPhone apps from PushPop Interactive. Step inside an illustrated story or play along with your own band.">
+<link rel="canonical" href="https://pushpopapps.com/">
+<meta name="theme-color" content="#0b0b14">
+<meta property="og:title" content="PushPop Apps — Apps for the things you love.">
+<meta property="og:description" content="Discover iPhone apps by PushPop Interactive.">
+<meta property="og:url" content="https://pushpopapps.com/">
+<meta property="og:image" content="https://pushpopgames.com/assets/pushpop_logo.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="https://pushpopgames.com/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="apps.css">
+<script defer src="apps.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <a class="studio" href="https://pushpopgames.com/" aria-label="PushPop Interactive home"><img src="https://pushpopgames.com/assets/favicon.png" alt="" width="50" height="50"><span>PushPop <em>Interactive</em></span></a>
+    <a href="#apps" aria-current="page">Apps</a>
+    <a href="https://pushpopgames.com/#games">Games</a>
+    <a href="https://pushpopgames.com/support.html">Support</a>
+  </nav>
+</header>
+<main>
+  <div class="intro"><h1>Apps for the things <span>you love.</span></h1></div>
+  <section id="apps" aria-label="Our apps">
+    <article id="fireside">
+      <div class="art">
+        <img src="https://pushpopgames.com/assets/games/fireside/hero.jpg?v=7c92c00e" alt="">
+        <span class="badge soon">Coming Soon!</span>
+      </div>
+      <div class="copy">
+        <div class="title">
+          <img src="https://pushpopgames.com/fireside/icon.png?v=d5e0ccc4" alt="" width="60" height="60">
+          <div><h2><a href="https://pushpopgames.com/fireside/">Fireside</a></h2>
+          <p class="category">Interactive Fiction · 18+ · iPhone</p></div>
+        </div>
+        <p class="description">Step into an illustrated story and decide what to say or do. An AI narrator picks up the tale from there.</p>
+        <div class="actions">
+          <a class="more" href="https://pushpopgames.com/fireside/" aria-label="Learn more about Fireside">Learn more <span aria-hidden="true">→</span></a>
+          <button class="preview" data-images="https://pushpopgames.com/assets/games/fireside/shot-1.jpg?v=6059d158 https://pushpopgames.com/assets/games/fireside/shot-2.jpg?v=36143ab1 https://pushpopgames.com/assets/games/fireside/shot-3.jpg?v=8db86f0f" aria-label="View Fireside screenshots">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="10" r="1.5"/><path d="m3 18 5-4 3 2 5-6 6 7"/></svg>
+            Screenshots</button>
+        </div>
+      </div>
+    </article>
+    <article id="rawk">
+      <div class="art">
+        <img src="https://pushpopgames.com/apps/band.webp?v=3d95a5c0" alt="">
+        <span class="badge soon">Coming Soon!</span>
+      </div>
+      <div class="copy">
+        <div class="title">
+          <img src="https://pushpopgames.com/rawk/icon.png?v=fe84366b" alt="" width="60" height="60">
+          <div><h2><a href="https://pushpopgames.com/rawk/">RAWK</a></h2>
+          <p class="category">Backing Tracks · Setlists · iPhone</p></div>
+        </div>
+        <p class="description">Mute the lead guitar and play the solo yourself. Loop the tricky bars, then take your setlist and chord charts onstage.</p>
+        <div class="actions">
+          <a class="more" href="https://pushpopgames.com/rawk/" aria-label="Learn more about RAWK">Learn more <span aria-hidden="true">→</span></a>
+          <button class="preview" data-images="https://pushpopgames.com/assets/games/rawk/shot-1.jpg?v=349b8ad1 https://pushpopgames.com/assets/games/rawk/shot-2.jpg?v=4f90c111 https://pushpopgames.com/assets/games/rawk/shot-3.jpg?v=83c7ab61" aria-label="View RAWK screenshots">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="10" r="1.5"/><path d="m3 18 5-4 3 2 5-6 6 7"/></svg>
+            Screenshots</button>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+<footer>
+  <span>© 2026 PushPop Interactive</span>
+  <a href="https://pushpopgames.com/privacy.html">Privacy</a>
+  <a href="mailto:pushpopinteractive@gmail.com">Contact</a>
+</footer>
+<dialog aria-labelledby="gallery-name">
+  <div class="gallery-header"><strong id="gallery-name"></strong><button aria-label="Close gallery" id="close">×</button></div>
+  <div class="gallery-view">
+    <button id="prev" aria-label="Previous screenshot">‹</button>
+    <img id="slide" alt="">
+    <button id="next" aria-label="Next screenshot">›</button>
+  </div>
+  <div id="count" aria-live="polite"></div>
+</dialog>
+</body>
+</html>

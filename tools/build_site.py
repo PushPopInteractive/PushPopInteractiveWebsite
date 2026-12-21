@@ -245,6 +245,7 @@ APPS = [
     dict(
         slug="rawk", name="RAWK", status="soon", href="/rawk/",
         media="branded", background="hero.webp", logo="/assets/games/rawk/logo.webp",
+        art="/apps/band.webp",
         logo_style="width:58%; align-self:flex-end; margin-bottom:5%",
         one="Mute the lead guitar and play the solo yourself. Loop the tricky bars, then take your setlist and chord charts onstage.",
         tags=["Backing Tracks", "Setlists", "iPhone"],
@@ -343,6 +344,7 @@ def nav(active=""):
   </a>
   <div class="links">
     <a href="/#games"{cls('games')}>Games</a>
+    <a href="/apps/">Apps</a>
     <a href="/#about"{cls('about')}>About</a>
     <a href="/support.html"{cls('support')}>Support</a>
     <a href="/privacy.html"{cls('privacy')}>Privacy</a>
@@ -357,6 +359,7 @@ def footer():
     <div class="pp"><img src="/assets/pushpop_logo.png" alt="PushPop Interactive logo"></div>
     <div class="flinks">
       <a href="/#games">Games</a> ·
+      <a href="/apps/">Apps</a> ·
       <a href="/support.html">Support</a> ·
       <a href="/privacy.html">Privacy</a> ·
       <a href="mailto:{EMAIL}">Contact</a>
@@ -403,6 +406,43 @@ def chips(g):
 def has_demo(slug):
     return (os.path.exists(f"{ROOT}/play/{slug}/index.html")
             or os.path.exists(f"{ROOT}/play/{slug}.html"))
+
+
+def build_apps():
+    """Produce the standalone app catalog from the same records as the studio homepage."""
+    listings = []
+    for app in APPS:
+        slug, name = app["slug"], esc(app["name"])
+        detail = SITE + app["href"]
+        art = app.get("art", f"/assets/games/{slug}/{app['background']}")
+        images = discovered_shots(slug)
+        gallery = ""
+        if images:
+            urls = " ".join(SITE + asset_v(f"/assets/games/{slug}/{shot}") for shot in images)
+            gallery = f'''<button class="preview" data-images="{urls}" aria-label="View {name} screenshots">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="10" r="1.5"/><path d="m3 18 5-4 3 2 5-6 6 7"/></svg>
+            Screenshots</button>'''
+        store = store_btn(app, "download")
+        listings.append(f'''    <article id="{slug}">
+      <div class="art">
+        <img src="{SITE + asset_v(art)}" alt="">
+        {badge(app)}
+      </div>
+      <div class="copy">
+        <div class="title">
+          <img src="{SITE + asset_v(app["href"] + "icon.png")}" alt="" width="60" height="60">
+          <div><h2><a href="{detail}">{name}</a></h2>
+          <p class="category">{" · ".join(esc(tag) for tag in app["tags"])}</p></div>
+        </div>
+        <p class="description">{esc(app["one"])}</p>
+        <div class="actions">
+          <a class="more" href="{detail}" aria-label="Learn more about {name}">Learn more <span aria-hidden="true">→</span></a>
+          {gallery}{store}
+        </div>
+      </div>
+    </article>''')
+    with open(f"{ROOT}/tools/apps_template.html") as template:
+        return template.read().replace("<!-- APP LISTINGS -->", "\n".join(listings))
 
 
 def build_index():
@@ -687,6 +727,7 @@ def build_404():
 # ---------- write ----------
 
 os.makedirs(f"{ROOT}/games", exist_ok=True)
+with open(f"{ROOT}/apps/index.html", "w") as f: f.write(build_apps())
 with open(f"{ROOT}/index.html", "w") as f: f.write(build_index())
 with open(f"{ROOT}/support.html", "w") as f: f.write(build_support())
 with open(f"{ROOT}/privacy.html", "w") as f: f.write(build_privacy())
@@ -709,4 +750,4 @@ with open(f"{ROOT}/games/returnity.html", "w") as f:
 </html>
 """)
 
-print("wrote", 5 + len(GAMES), "pages")
+print("wrote", 6 + len(GAMES), "pages")

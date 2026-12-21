@@ -441,3 +441,16 @@ footer {
   .grid { grid-template-columns: 1fr; }
   .game-hero .media.big { height: 34vh; }
 }
+
+/* Fit the Apps link alongside the existing navigation on small screens. */
+@media (max-width: 780px) {
+  .nav { padding-inline: 12px; }
+  .brand span { display: none; }
+  .nav .links { gap: 0; }
+  .nav .links a { padding-inline: clamp(4px, 1.6vw, 10px); }
+}
+@media (max-width: 369px) {
+  .nav { padding-inline: 8px; }
+  .nav .links a { font-size: 13px; padding-inline: 4px; }
+  .brand img { width: 32px; height: 32px; }
+}

@@ -344,7 +344,7 @@ def nav(active=""):
   </a>
   <div class="links">
     <a href="/#games"{cls('games')}>Games</a>
-    <a href="/apps/">Apps</a>
+    <a href="https://pushpopapps.com/">Apps</a>
     <a href="/#about"{cls('about')}>About</a>
     <a href="/support.html"{cls('support')}>Support</a>
     <a href="/privacy.html"{cls('privacy')}>Privacy</a>
@@ -359,7 +359,7 @@ def footer():
     <div class="pp"><img src="/assets/pushpop_logo.png" alt="PushPop Interactive logo"></div>
     <div class="flinks">
       <a href="/#games">Games</a> ·
-      <a href="/apps/">Apps</a> ·
+      <a href="https://pushpopapps.com/">Apps</a> ·
       <a href="/support.html">Support</a> ·
       <a href="/privacy.html">Privacy</a> ·
       <a href="mailto:{EMAIL}">Contact</a>

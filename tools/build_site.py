@@ -239,7 +239,8 @@ APPS = [
         slug="fireside", name="Fireside", status="soon", href="/fireside/",
         media="branded", background="hero.jpg", logo="/fireside/title.png",
         logo_style="width:65%; margin-right:28%",
-        one="Step into an illustrated world, alone or with friends. Decide what to say or do, and an AI narrator weaves your choices into the next scene.",
+        one="Shape an illustrated story with an AI narrator, alone or with friends. Start your story at firesidestories-ai.com.",
+        website="firesidestories-ai.com",
         captions={
             "shot-1.jpg": "Fireside story worlds",
             "shot-2.jpg": "Fireside dialogue choices",

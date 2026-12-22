@@ -129,3 +129,42 @@ dialog button:hover { background: #ffffff24; }
   .title img { width: 44px; height: 44px; }
   .category { font-size: 12px; }
 }
+
+/* Greener pairs the full calendar with two rows of four detail views. */
+#greener {
+  scroll-margin-top: 24px;
+  background: radial-gradient(ellipse at 85% 10%, #15514370, transparent 75%), #191823;
+}
+#greener .art {
+  aspect-ratio: 400 / 235;
+  mask-image: linear-gradient(#000 80%, transparent);
+  border-top-right-radius: 20px;
+  overflow: hidden;
+}
+#greener .art::after { background: linear-gradient(transparent 78%, #191823); }
+#greener .badge { left: auto; right: 12px; top: 10px; }
+#greener .category { text-wrap: balance; }
+#greener .wordmark {
+  filter: drop-shadow(0 2px 2px #fffde8b3); inset: 32% auto auto 6%; width: 88%; height: 50%; object-fit: contain; object-position: center;
+}
+#greener .description + .description { margin-top: 0; }
+#greener .description:has(+ .description) { margin-bottom: 10px; }
+#greener .more { background: #acf493; }
+#greener .more:hover { background: #d6ffbe; }
+@media (min-width: 636px) {
+  #greener .previews { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #greener .previews a:first-child { grid-area: 1 / 1 / 3 / 3; border-radius: 22px; }
+}
+@media (min-width: 636px) and (max-width: 1080px) {
+  #greener .summary { grid-template-columns: 43% 1fr; gap: 0 20px; }
+  #greener .art { align-self: start; grid-area: 1 / 1 / 2 / 2; }
+  #greener .copy { display: contents; }
+  #greener .title, #greener .actions { grid-column: 1; padding-inline: 18px; }
+  #greener .details { grid-area: 1 / 2 / 4 / 3; padding: 8px 18px 0 0; align-self: center; }
+  #greener .details p:last-child { margin-bottom: 0; }
+  #greener .actions { margin-top: 12px; }
+  #greener .more { padding-inline: 14px; font-size: 14px; }
+}
+@media (max-width: 365px), (min-width: 636px) and (max-width: 800px), (min-width: 1081px) and (max-width: 1200px) {
+  #greener .badge { top: 7px; padding-block: 3px; }
+}

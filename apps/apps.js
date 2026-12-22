@@ -12,7 +12,8 @@ function showImage(position) {
 }
 
 catalog.addEventListener('click', event => {
-  const link = event.target.closest('.previews a');
+  const link = event.target.closest('.previews a') ||
+    event.target.closest('.open-gallery')?.closest('article').querySelector('.previews a');
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   const article = link.closest('article');

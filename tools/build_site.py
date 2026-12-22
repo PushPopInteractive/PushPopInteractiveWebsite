@@ -233,7 +233,7 @@ GAMES = [
     ),
 ]
 
-# These apps have their own public pages and support information.
+# Shared listings for the studio homepage and PushPop Apps.
 APPS = [
     dict(
         slug="fireside", name="Fireside", status="soon", href="/fireside/",
@@ -266,6 +266,31 @@ APPS = [
             "shot-5.jpg": "RAWK rehearsal calendar",
         },
         tags=["Backing Tracks", "Setlists", "iPhone", "Web"],
+    ),
+    dict(
+        slug="greener", name="Greener", status="soon", href="https://pushpopapps.com/#greener",
+        media="branded", background="life-tree.webp", logo="/assets/games/greener/logo.svg",
+        logo_style="width:88%; margin-top:8%; filter:drop-shadow(0 2px 2px #fffde8b3)", icon="/assets/games/greener/icon.webp",
+        one="Your first workout earns you an egg. Hatch it and raise a creature that grows with every workout. Track your lifts, hit your protein goals and pick fruit from your Life Tree to feed your new friend.",
+        catalog_link="More on PushPop Apps →",
+        details=[
+            "Your first workout earns you an egg. Hatch it, name your creature and watch it grow beside your Life Tree. Pick fruit to feed it or save up for another egg.",
+            "Plan your week, log sets and reps, and time your rests. Tap a favorite food to add it to your protein total. Look back over the month to see how much more you can lift.",
+            "With Apple Health connected, runs, classes and Apple Watch workouts of 20 minutes or more help your tree and creatures grow too.",
+        ],
+        card_shots=["shot-01-calendar.webp", "shot-03-protein.webp", "shot-06-creature-growth.webp"],
+        captions={
+            "shot-01-calendar.webp": "Greener calendar with planned lifts, rest days and a 21-workout streak",
+            "shot-02-workout.webp": "Two bench press sets at 135 pounds and a running rest timer",
+            "shot-03-protein.webp": "Daily protein tracker with 101 of 125 grams logged and six favorite foods",
+            "shot-04-progress.webp": "Monthly progress with 21 workouts and a 15-pound increase in bench press weight",
+            "shot-05-life-tree.webp": "Three creatures under the Life Tree at sunset with seven ripe fruit to pick",
+            "shot-06-creature-growth.webp": "Rocky the Boulderam under a canyon arch at 53.8% growth with three types of fruit to eat",
+            "shot-07-collection.webp": "Three Boulderams in their canyon homes at different stages of growth and an egg ready to hatch",
+            "shot-08-apple-health.webp": "Optional Apple Health connection and sharing settings",
+            "shot-09-watch-workout.webp": "A 32-minute Apple Watch run on the calendar alongside daily protein",
+        },
+        tags=["Workouts", "Protein", "Creatures", "iPhone"],
     ),
 ]
 
@@ -306,10 +331,10 @@ def hero_bg(slug):
 
 
 def discovered_shots(slug):
-    """shot-*.jpg/png files in the game's asset folder, sorted by name."""
+    """Screenshot files in the listing’s asset folder, sorted by name."""
     import glob
     d = f"{ROOT}/assets/games/{slug}"
-    return sorted(os.path.basename(p) for p in glob.glob(f"{d}/shot-*.jpg") + glob.glob(f"{d}/shot-*.png"))
+    return sorted(os.path.basename(p) for ext in ("jpg", "png", "webp") for p in glob.glob(f"{d}/shot-*.{ext}"))
 
 
 def esc(s):
@@ -413,7 +438,7 @@ def media(g, big=False):
 
 def badge(g):
     label, k = STATUS[g["status"]]
-    if g["status"] == "soon" and g.get("website") and "iPhone" in g["tags"]:
+    if g["status"] == "soon" and "iPhone" in g["tags"] and g in APPS:
         label = "iPhone · Coming Soon!"
     return f'<span class="badge {k}">{label}</span>'
 
@@ -444,9 +469,21 @@ def build_apps():
     listings = []
     for app in APPS:
         slug, name = app["slug"], esc(app["name"])
-        detail = SITE + app["href"]
-        art = app.get("art", f"/assets/games/{slug}/{app['background']}")
         images = discovered_shots(slug)
+        icon = app.get("icon", app["href"] + "icon.png")
+        logo = ""
+        if app.get("details"):
+            title = name
+            logo = f'<img class="wordmark" src="{SITE + asset_v(app["logo"])}" alt="">'
+            copy = "".join(f'<p class="description">{esc(p)}</p>' for p in app["details"])
+            copy = f'<div class="details">{copy}</div>'
+            action = f'<button type="button" class="more open-gallery">View all {len(images)} screenshots <span aria-hidden="true">→</span></button>'
+        else:
+            detail = SITE + app["href"]
+            title = f'<a href="{detail}">{name}</a>'
+            copy = f'<p class="description">{description(app)}</p>'
+            action = f'<a class="more" href="{detail}" aria-label="Learn more about {name}">Learn more <span aria-hidden="true">→</span></a>'
+        art = app.get("art", f"/assets/games/{slug}/{app['background']}")
         gallery = ""
         if images:
             captions = app.get("captions", {})
@@ -461,18 +498,18 @@ def build_apps():
         listings.append(f'''    <article id="{slug}">
       <div class="summary">
         <div class="art">
-          <img src="{SITE + asset_v(art)}" alt="">
+          <img src="{SITE + asset_v(art)}" alt="">{logo}
           {badge(app)}
         </div>
         <div class="copy">
           <div class="title">
-            <img src="{SITE + asset_v(app["href"] + "icon.png")}" alt="" width="60" height="60">
-            <div><h2><a href="{detail}">{name}</a></h2>
+            <img src="{SITE + asset_v(icon)}" alt="" width="60" height="60">
+            <div><h2>{title}</h2>
             <p class="category">{category}</p></div>
           </div>
-          <p class="description">{description(app)}</p>
+          {copy}
           <div class="actions">{store}
-            <a class="more" href="{detail}" aria-label="Learn more about {name}">Learn more <span aria-hidden="true">→</span></a>
+            {action}
           </div>
         </div>
       </div>
@@ -497,19 +534,24 @@ def build_index():
         elif os.path.exists(f"{ROOT}/play/{g['slug']}.html"):
             try_btn = f"""
           <a class="try-btn" href="/play/{g['slug']}.html">\u25b6 Try it now!</a>"""
-        shots = discovered_shots(g["slug"])[:3]
+        elif g.get("catalog_link"):
+            try_btn = f'<a class="try-btn" href="{g["href"]}">{esc(g["catalog_link"])}</a>'
+        shots = g.get("card_shots") or discovered_shots(g["slug"])[:3]
         shots_row = ""
         if len(shots) >= 2:
             from PIL import Image
             with Image.open(f"{ROOT}/assets/games/{g['slug']}/{shots[0]}") as im:
                 landscape = im.width > im.height
             cls = "card-shots landscape" if landscape else "card-shots"
-            imgs = "".join(f'<img src="{asset_v(f'/assets/games/' + g["slug"] + '/' + s)}" alt="" loading="lazy">' for s in shots)
+            base = f"/assets/games/{g['slug']}/"
+            captions = g.get("captions", {}) if g.get("card_shots") else {}
+            imgs = "".join(f'<img src="{asset_v(base + s)}" alt="{esc(captions.get(s, ""))}" loading="lazy">' for s in shots)
             shots_row = f"""
           <div class="{cls}">{imgs}</div>"""
         href = g.get("href", f"/games/{g['slug']}.html")
+        anchor = f' id="{g["slug"]}" style="scroll-margin-top:90px"' if g.get("catalog_link") else ""
         cards += f"""
-      <div class="card">
+      <div class="card"{anchor}>
         <a class="card-hit" href="{href}" aria-label="{esc(g['name'])}"></a>
         <div class="media-wrap">{media(g)}{badge(g)}</div>
         <div class="card-body">
@@ -652,7 +694,7 @@ def build_support():
         f'\n      <a class="mini" href="/games/{g["slug"]}.html"><img src="{asset_v("/assets/games/" + g["slug"] + "/icon.png")}" alt="" loading="lazy"><span>{esc(g["name"])}</span></a>'
         for g in GAMES if os.path.exists(f"{ROOT}/assets/games/{g['slug']}/icon.png"))
     app_links = "".join(
-        f'\n      <a class="mini" href="{app["href"]}"><img src="{asset_v(app["href"] + "icon.png")}" alt="" loading="lazy"><span>{esc(app["name"])}</span></a>'
+        f'\n      <a class="mini" href="{app["href"]}"><img src="{asset_v(app.get("icon", app["href"] + "icon.png"))}" alt="" loading="lazy"><span>{esc(app["name"])}</span></a>'
         for app in APPS)
     body = f"""{nav('support')}
 <div class="wrap page">

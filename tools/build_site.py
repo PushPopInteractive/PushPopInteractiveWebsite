@@ -251,11 +251,12 @@ APPS = [
         tags=["Interactive Fiction", "18+", "iPhone", "Web"],
     ),
     dict(
-        slug="rawk", name="RAWK", status="soon", href="/rawk/",
+        slug="rawk", name="RAWK", status="out", href="/rawk/",
+        store="https://apps.apple.com/app/id6846864417",
         media="branded", background="hero.webp", logo="/assets/games/rawk/logo.webp",
         art="/apps/band.webp",
         logo_style="width:58%; align-self:flex-end; margin-bottom:5%",
-        one="Split a song into separate tracks, mute the lead guitar, loop a tricky riff, record your own solo, share setlists and chord charts with your band, and much, much more. Invited musicians can use the full version now at rawkapp.com.",
+        one="Split a song into separate tracks, mute the lead guitar, loop a tricky riff and record your own solo. Vote on songs with your band, share setlists and chord charts, and much, much more. Invited musicians can use the full version now at rawkapp.com.",
         website="rawkapp.com",
         captions={
             "shot-1.jpg": "RAWK rehearsal dashboard",
@@ -276,7 +277,7 @@ STATUS = {
 
 
 def store_btn(g, cls="try-btn"):
-    """App Store link for released games (games without a store URL render nothing)."""
+    """App Store link for released games and apps with a store URL."""
     url = g.get("store")
     return f'<a class="{cls}" href="{url}"> Download on the App Store</a>' if url else ""
 
@@ -470,8 +471,8 @@ def build_apps():
             <p class="category">{category}</p></div>
           </div>
           <p class="description">{description(app)}</p>
-          <div class="actions">
-            <a class="more" href="{detail}" aria-label="Learn more about {name}">Learn more <span aria-hidden="true">→</span></a>{store}
+          <div class="actions">{store}
+            <a class="more" href="{detail}" aria-label="Learn more about {name}">Learn more <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -686,7 +687,7 @@ def build_support():
     </details>
     <details>
       <summary>What’s coming to the App Store?</summary>
-      <p>Orbcrash, Neonomaly, and Ornithopter are out now on the App Store. Fireside and RAWK are available on the web now and coming soon to iPhone. RAWK web access is by invitation.</p>
+      <p>Orbcrash, Neonomaly, Ornithopter and <a href="https://apps.apple.com/app/id6846864417">RAWK</a> are out now on the App Store. Invited musicians can also use RAWK on the web. Fireside is available on the web and coming soon to iPhone.</p>
     </details>
     <details>
       <summary>I found a bug — what should I include?</summary>

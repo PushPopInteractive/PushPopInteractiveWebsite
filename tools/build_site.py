@@ -269,14 +269,15 @@ APPS = [
     ),
     dict(
         slug="greener", name="Greener", status="soon", href="https://pushpopapps.com/#greener",
+        website="greenerworkout.com",
         media="branded", background="life-tree.webp", logo="/assets/games/greener/logo.svg",
         logo_style="width:88%; margin-top:8%; filter:drop-shadow(0 2px 2px #fffde8b3)", icon="/assets/games/greener/icon.webp",
-        one="Your first workout earns you an egg. Hatch it and raise a creature that grows with every workout. Track your lifts, hit your protein goals and pick fruit from your Life Tree to feed your new friend.",
+        one="Hatch your first egg right away and raise a creature that grows with every workout. Track your lifts, hit your protein goals and pick fruit from your Life Tree to feed your new friend.",
         catalog_link="More on PushPop Apps →",
         details=[
-            "Your first workout earns you an egg. Hatch it, name your creature and watch it grow beside your Life Tree. Pick fruit to feed it or save up for another egg.",
-            "Plan your week, log sets and reps, and time your rests. Tap a favorite food to add it to your protein total. Look back over the month to see how much more you can lift.",
-            "With Apple Health connected, runs, classes and Apple Watch workouts of 20 minutes or more help your tree and creatures grow too.",
+            "Hatch your first egg as soon as you start. Plan workouts, log sets and track protein to grow fruit on your Life Tree and feed your creature.",
+            "Invite a friend to fight the weekly boss together. With enough hits across two training days, you can both earn the Diamond trophy.",
+            "Connect Apple Health to count Apple Watch workouts, too. Coming soon to iPhone for $2.99 in the U.S.",
         ],
         card_shots=["shot-01-calendar.webp", "shot-03-protein.webp", "shot-06-creature-growth.webp"],
         captions={
@@ -473,11 +474,15 @@ def build_apps():
         icon = app.get("icon", app["href"] + "icon.png")
         logo = ""
         if app.get("details"):
-            title = name
+            website = esc(app.get("website", ""))
+            title = f'<a href="https://{website}/">{name}</a>' if website else name
             logo = f'<img class="wordmark" src="{SITE + asset_v(app["logo"])}" alt="">'
             copy = "".join(f'<p class="description">{esc(p)}</p>' for p in app["details"])
             copy = f'<div class="details">{copy}</div>'
-            action = f'<button type="button" class="more open-gallery">View all {len(images)} screenshots <span aria-hidden="true">→</span></button>'
+            gallery_class = "open-gallery" if website else "more open-gallery"
+            action = f'<button type="button" class="{gallery_class}">View all {len(images)} screenshots <span aria-hidden="true">→</span></button>'
+            if website:
+                action = f'<a class="more" href="https://{website}/">{website} <span aria-hidden="true">↗</span></a>\n            ' + action
         else:
             detail = SITE + app["href"]
             title = f'<a href="{detail}">{name}</a>'

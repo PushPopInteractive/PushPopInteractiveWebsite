@@ -7,6 +7,12 @@ SITE = "https://pushpopgames.com"
 YOUTUBE = "https://www.youtube.com/@PushPopInteractive"
 EMAIL = "pushpopinteractive@gmail.com"
 
+SOUNDTRACKS = {
+    "neonomaly": "ptnAGxjfsCY",
+    "noceternal": "0VKOsZ29Rag",
+    "ornithopter": "XYL7LmMv5EE",
+}
+
 GAMES = [
     dict(
         slug="neonomaly", name="Neonomaly", status="out",
@@ -462,7 +468,8 @@ def description(item):
     copy = esc(item["one"])
     if item.get("website"):
         domain = esc(item["website"])
-        link = f'<a href="https://{domain}/" style="position:relative;z-index:3;color:#ffc16e;text-decoration:underline;text-underline-offset:3px">{domain}</a>'
+        nowrap = ";white-space:nowrap" if item["slug"] == "fireside" else ""
+        link = f'<a href="https://{domain}/" style="position:relative;z-index:3;color:#ffc16e;text-decoration:underline;text-underline-offset:3px{nowrap}">{domain}</a>'
         copy = copy.replace(domain, link, 1)
     return copy
 
@@ -636,13 +643,23 @@ def build_index():
 
 def build_game(g):
     label, _k = STATUS[g["status"]]
-    try_row = ""
-    if os.path.exists(f"{ROOT}/play/{g['slug']}/index.html"):
-        try_row = f"""<div class="try-row"><a class="btn" href="/play/{g['slug']}/">\u25b6 Try it now \u2014 playable sneak peek</a></div>
-"""
-    elif os.path.exists(f"{ROOT}/play/{g['slug']}.html"):
-        try_row = f"""<div class="try-row"><a class="btn" href="/play/{g['slug']}.html">\u25b6 Try it now \u2014 playable sneak peek</a></div>
-"""
+    slug = g["slug"]
+    actions = []
+    for url in (f"/play/{slug}/", f"/play/{slug}.html"):
+        if os.path.isfile(f"{ROOT}{url}" + ("index.html" if url.endswith("/") else "")):
+            actions.append(f'<a class="btn" href="{url}">▶ Try it now — playable sneak peek</a>')
+            break
+    if slug in SOUNDTRACKS:
+        actions.append(f"""<a class="btn ghost soundtrack-link" href="https://www.youtube.com/watch?v={SOUNDTRACKS[slug]}"
+       aria-label="Listen to the {esc(g['name'])} soundtrack on YouTube" style="display:inline-flex;align-items:center;gap:9px">
+      <img src="/assets/youtube.svg" width="24" height="18" alt="">
+      Listen to the soundtrack
+    </a>""")
+        try_row = '<div class="cta-row">\n    ' + '\n    '.join(actions) + '\n  </div>\n'
+    elif actions:
+        try_row = f'<div class="try-row">{actions[0]}</div>\n'
+    else:
+        try_row = ""
     prose = "".join(f"\n      <p>{esc(p)}</p>" for p in g["desc"])
     page_shots = discovered_shots(g["slug"]) or g["shots"]
     g = dict(g, shots=page_shots)

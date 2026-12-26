@@ -74,6 +74,14 @@
     "tag": "install-gatefall",
     "version": "0.1"
   },
+  "greener": {
+    "build": "1798257928",
+    "bundle": "com.pushpopinteractive.greener",
+    "display": "Greener",
+    "ipa": "Greener-1798257928.ipa",
+    "tag": "install-greener",
+    "version": "1.0"
+  },
   "kingdom-blackjack": {
     "bundle": "com.pushpopinteractive.kingdomblackjack",
     "display": "Kingdom Blackjack",

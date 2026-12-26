@@ -75,10 +75,10 @@
     "version": "0.1"
   },
   "greener": {
-    "build": "1798257928",
+    "build": "1798297680",
     "bundle": "com.pushpopinteractive.greener",
     "display": "Greener",
-    "ipa": "Greener-1798257928.ipa",
+    "ipa": "Greener-1798297680.ipa",
     "tag": "install-greener",
     "version": "1.0"
   },

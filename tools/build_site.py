@@ -4,6 +4,7 @@ import os, html, hashlib
 
 ROOT = "/Users/openclaw/PushpopInteractiveWebsite"
 SITE = "https://pushpopgames.com"
+YOUTUBE = "https://www.youtube.com/@PushPopInteractive"
 EMAIL = "pushpopinteractive@gmail.com"
 
 GAMES = [
@@ -403,6 +404,7 @@ def footer():
     <div class="flinks">
       <a href="/#games">Games</a> ·
       <a href="https://pushpopapps.com/">Apps</a> ·
+      <a href="{YOUTUBE}" rel="me">YouTube</a> ·
       <a href="/support.html">Support</a> ·
       <a href="/privacy.html">Privacy</a> ·
       <a href="mailto:{EMAIL}">Contact</a>
@@ -575,6 +577,13 @@ def build_index():
     delightfully juicy games for iOS, Mac, and PC. We bring the same playful touch to our apps for iPhone and the web.</p>
     <div class="hero-cta">
       <a class="btn" href="#games">Browse games &amp; apps</a>
+      <a class="btn ghost channel-link" href="{YOUTUBE}" rel="me">
+        <svg aria-hidden="true" width="24" height="18" viewBox="0 0 24 18">
+          <rect x="0" y="0.5" width="24" height="17" rx="5" fill="#ff0033"/>
+          <path d="M10 5.4 16.2 9 10 12.6Z" fill="white"/>
+        </svg>
+        YouTube
+      </a>
       <a class="btn ghost" href="mailto:{EMAIL}">Say hello</a>
     </div>
   </div>

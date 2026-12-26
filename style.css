@@ -94,6 +94,12 @@ h1, h2, h3, .btn, .badge { font-family: var(--font-display); }
 }
 .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
+.hero-cta .channel-link { display: inline-flex; align-items: center; justify-content: center; gap: 9px; }
+@media (max-width: 620px) {
+  .hero-cta { max-width: 360px; margin-inline: auto; }
+  .hero-cta .btn.ghost { padding-inline: 18px; }
+}
+
 /* ---------------- buttons ---------------- */
 
 .btn {

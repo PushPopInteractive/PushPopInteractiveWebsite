@@ -8,9 +8,9 @@ YOUTUBE = "https://www.youtube.com/@PushPopInteractive"
 EMAIL = "pushpopinteractive@gmail.com"
 
 SOUNDTRACKS = {
-    "neonomaly": "ptnAGxjfsCY",
-    "noceternal": "0VKOsZ29Rag",
-    "ornithopter": "XYL7LmMv5EE",
+    "neonomaly": "1hO_cD8gJ3Y",
+    "noceternal": "m87lbzvGpBI",
+    "ornithopter": "vMjMCAu4irU",
 }
 
 GAMES = [

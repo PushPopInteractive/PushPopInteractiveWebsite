@@ -57,7 +57,7 @@ GAMES = [
     dict(
         slug="noceternal", name="Noceternal", status="dev",
         media="cover",
-        tagline="The dead don't stop. Neither do you.",
+        tagline="The horde doesn't stop. Neither do you.",
         one="A horde-survival gauntlet — carve through endless undead, evolve your weapons, and survive twelve minutes to the final boss.",
         tags=["Horde Survival", "Roguelite", "Boss Rush"],
         desc=[

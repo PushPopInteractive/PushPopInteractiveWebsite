@@ -58,10 +58,10 @@ GAMES = [
         slug="noceternal", name="Noceternal", status="dev",
         media="cover",
         tagline="The horde doesn't stop. Neither do you.",
-        one="A horde-survival gauntlet — carve through endless undead, evolve your weapons, and survive twelve minutes to the final boss.",
+        one="A horde-survival gauntlet — carve through an endless horde, evolve your weapons, and survive twelve minutes to the final boss.",
         tags=["Horde Survival", "Roguelite", "Boss Rush"],
         desc=[
-            "The undead come in waves that never thin, and everything you kill makes you stronger. Noceternal is a horde-survival run where you move, the killing happens automatically, and every level-up is a fork in the road — stack the right upgrades and watch a single weapon evolve into something that clears the screen.",
+            "The horde comes in waves that never thin, and everything you kill makes you stronger. Noceternal is a horde-survival run where you move, the killing happens automatically, and every level-up is a fork in the road — stack the right upgrades and watch a single weapon evolve into something that clears the screen.",
             "Twelve minutes is the whole war. Bosses crash the party along the way, and if you're still standing at the end, the last one decides whether the run was worth it.",
             "New stages unlock as you go — a graveyard, a drowned fen, a plague-struck village, an ossuary of ice, and worse — each with its own hazards, horrors, and bosses waiting.",
         ],

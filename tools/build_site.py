@@ -55,15 +55,38 @@ GAMES = [
         shots=[],
     ),
     dict(
-        slug="noceternal", name="Noceternal", status="dev",
+        slug="noceternal", name="Noceternal", status="soon",
         media="cover",
         tagline="The horde doesn't stop. Neither do you.",
         one="A horde-survival gauntlet — carve through an endless horde, evolve your weapons, and survive twelve minutes to the final boss.",
         tags=["Horde Survival", "Roguelite", "Boss Rush"],
+        captions={
+            "shot-1.jpg": "A warrior swings the Ashen Cleaver to defend the Ember Cradle at Plaguefall Village",
+            "shot-2.jpg": "A wizard casts Grave Bolt among the headstones in the graveyard",
+            "shot-3.jpg": "Noceternal’s title screen with Ember Pilgrimage and Quick Play",
+        },
         desc=[
             "The horde comes in waves that never thin, and everything you kill makes you stronger. Noceternal is a horde-survival run where you move, the killing happens automatically, and every level-up is a fork in the road — stack the right upgrades and watch a single weapon evolve into something that clears the screen.",
             "Twelve minutes is the whole war. Bosses crash the party along the way, and if you're still standing at the end, the last one decides whether the run was worth it.",
             "New stages unlock as you go — a graveyard, a drowned fen, a plague-struck village, an ossuary of ice, and worse — each with its own hazards, horrors, and bosses waiting.",
+        ],
+        shots=[],
+    ),
+    dict(
+        slug="domainwar", name="Domain War", status="soon",
+        media="cover",
+        tagline="Defeat a god. Claim their domain.",
+        one="Choose a god, build a kingdom one card at a time, and turn your rivals’ powers against Chaos.",
+        tags=["Kingdom Builder", "Deckbuilder", "Auto-Battler"],
+        captions={
+            "shot-1.jpg": "Vivili’s kingdom and a hand of cards on the road to Harmonia",
+            "shot-2.jpg": "Vivili’s army meets a wave of enemies pouring through the Chaos gate",
+            "shot-3.jpg": "Choose a god to lead the campaign from Aurelia, Ogoth, Hefen and Vivili",
+        },
+        desc=[
+            "Choose one of four gods and go to war with three more. Every rival you defeat gives you their domain. Start as Hefen, God of the Earth, and you can march into the final battle wielding fire and lightning.",
+            "Before each wave, play cards to build your kingdom. Give that last empty hex to a fresh squad, or merge a matching card with a unit you already have. Once the fighting starts, your army takes care of itself. You decide when to unleash your powers.",
+            "Win twelve battles and you’ll have four domains. You’ll need all four for battle thirteen, when Chaos comes for your altar.",
         ],
         shots=[],
     ),
@@ -535,8 +558,8 @@ def build_apps():
 
 def build_index():
     cards = ""
-    # Featured releases, upcoming apps, then games with playable demos first.
-    PINNED = ["orbcrash", "neonomaly", "ornithopter"]          # featured, in this order
+    # Featured releases and upcoming games, then apps and the remaining games.
+    PINNED = ["orbcrash", "neonomaly", "ornithopter", "noceternal", "domainwar"]
     pinned = [g for s in PINNED for g in GAMES if g["slug"] == s]
     rest = [g for g in GAMES if g["slug"] not in PINNED]
     ordered = pinned + APPS + [g for g in rest if has_demo(g["slug"])] + [g for g in rest if not has_demo(g["slug"])]
@@ -558,7 +581,7 @@ def build_index():
                 landscape = im.width > im.height
             cls = "card-shots landscape" if landscape else "card-shots"
             base = f"/assets/games/{g['slug']}/"
-            captions = g.get("captions", {}) if g.get("card_shots") else {}
+            captions = g.get("captions", {}) if g in GAMES or g.get("card_shots") else {}
             imgs = "".join(f'<img src="{asset_v(base + s)}" alt="{esc(captions.get(s, ""))}" loading="lazy">' for s in shots)
             shots_row = f"""
           <div class="{cls}">{imgs}</div>"""
@@ -666,7 +689,7 @@ def build_game(g):
     shots = ""
     if g["shots"]:
         imgs = "".join(
-            f'\n        <img src="{asset_v("/assets/games/" + g["slug"] + "/" + s)}" alt="{esc(g["name"])} screenshot" loading="lazy">'
+            f'\n        <img src="{asset_v("/assets/games/" + g["slug"] + "/" + s)}" alt="{esc(g.get("captions", {}).get(s, g["name"] + " screenshot"))}" loading="lazy">'
             for s in g["shots"])
         shots = f"""
     <h2 class="shots-title">From the game</h2>
